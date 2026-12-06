@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Xem ảnh chuyển động</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: friendly, quick, a little tool you send to a friend
+   IDEA: a photo print that comes alive when it lands on the table
+   PICTURE: the drop tray itself, with a stack of prints and a play mark
+   COLOUR and TYPE: warm paper, ink, coral accent, indigo support; Be Vietnam Pro
+   LAYOUT: one column, tray on top, results as cards below */
+:root{color-scheme:light dark;--bg:light-dark(#fbf7f1,#16151c);--card:light-dark(#ffffff,#211f2a);--ink:light-dark(#1b1a1f,#f3efe8);--mut:light-dark(#6b6670,#a9a3ad);--line:light-dark(#e7e0d6,#34313d);--acc:#ff5a4e;--ind:light-dark(#2b2a6b,#9d9bff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:760px;margin:0 auto;padding:clamp(20px,4vw,48px) max(5vw,16px) 56px}
+button{font:inherit;cursor:pointer}
+button:focus-visible,label:focus-within{outline:3px solid var(--ind);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<style>
+h1{font-size:clamp(30px,6vw,44px);line-height:1.05;font-weight:800;margin:0 0 8px;text-wrap:balance}
+.lede{margin:0 0 22px;color:var(--mut);max-width:60ch}
+.tray{display:grid;grid-template-columns:150px 1fr;gap:22px;align-items:center;background:var(--ind);color:#fff;border-radius:22px;padding:24px;position:relative;transition:transform .2s}
+.tray.over{transform:scale(1.015)}
+.tray h2{font-size:21px;line-height:1.2;margin:0 0 6px}
+.tray p{margin:0 0 16px;opacity:.85;font-size:15px}
+.pick{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;background:var(--acc);color:#fff;font-weight:700;border:0}
+.pick input{position:absolute;width:1px;height:1px;opacity:0}
+.tray svg{width:100%;height:auto}
+@media(max-width:600px){.tray{grid-template-columns:1fr;text-align:center}.tray svg{max-width:150px;margin:0 auto}}
+</style>
+<h1>Xem ảnh chuyển động trên iPhone</h1>
+<p class="lede">Chọn ảnh chuyển động chụp từ Android (Samsung, Pixel, Xiaomi…). Trang sẽ tách phần chuyển động ra để xem ngay và lưu thành video. Mọi thứ chạy trên máy bạn, không gửi ảnh đi đâu cả.</p>
+
+<div class="tray" id="tray">
+  <svg viewBox="0 0 150 130" aria-hidden="true">
+    <rect x="30" y="22" width="92" height="96" rx="8" fill="#ffffff" opacity=".25" transform="rotate(-9 76 70)"/>
+    <rect x="28" y="14" width="96" height="102" rx="9" fill="#fff"/>
+    <rect x="36" y="22" width="80" height="66" rx="5" fill="#ffd9c9"/>
+    <circle cx="96" cy="38" r="9" fill="#ff5a4e"/>
+    <path d="M36 88 L62 56 L80 76 L92 64 L116 88 Z" fill="#ff8f6b"/>
+    <circle cx="76" cy="55" r="17" fill="#2b2a6b" opacity=".85"/>
+    <path d="M71 46 L85 55 L71 64 Z" fill="#fff"/>
+    <rect x="40" y="97" width="44" height="6" rx="3" fill="#e7e0d6"/>
+  </svg>
+  <div>
+    <h2>Thả ảnh vào đây</h2>
+    <p>Chọn được nhiều ảnh cùng lúc. Trên iPhone nên chọn từ app <b>Tệp</b>.</p>
+    <label class="pick">Chọn ảnh<input id="file" type="file" accept="image/*,.jpg,.jpeg,.heic,.heif" multiple></label>
+  </div>
+</div>
+
+<style>
+.bar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin:28px 0 12px}
+.bar h3{margin:0;font-size:19px}
+.ghost{min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:16px}
+.c{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.c video,.c img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;background:#000}
+.c .b{padding:12px 14px 14px;display:flex;flex-direction:column;gap:8px;flex:1}
+.c .n{font-weight:600;font-size:14px;overflow-wrap:anywhere}
+.c .m{font-size:13px;color:var(--mut)}
+.c .m.bad{color:var(--acc)}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto}
+.save{flex:1;min-height:44px;border-radius:12px;border:0;background:var(--acc);color:#fff;font-weight:700}
+.flip{min-height:44px;padding:0 12px;border-radius:12px;border:1.5px solid var(--line);background:transparent;color:var(--ink)}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:999px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s;max-width:92vw}
+.toast.on{opacity:1}
+</style>
+<div id="res" hidden>
+  <div class="bar"><h3 id="count"></h3><button class="ghost" id="saveAll" hidden>Lưu tất cả video</button></div>
+  <div class="grid" id="grid"></div>
+</div>
+
+<style>
+.help{margin-top:36px;border-top:1px solid var(--line);padding-top:24px}
+.help h3{font-size:19px;margin:0 0 12px}
+.help ol{margin:0 0 18px;padding-left:22px}
+.help li{margin-bottom:8px}
+.note{font-size:14px;color:var(--mut);margin:0}
+</style>
+<section class="help">
+  <h3>Cách dùng trên iPhone</h3>
+  <ol>
+    <li>Mở ảnh trong Google Drive, bấm <b>⋯ → Mở trong → Lưu vào Tệp</b>. Đừng chọn "Lưu hình ảnh", vì iPhone có thể bỏ mất phần chuyển động.</li>
+    <li>Quay lại trang này, bấm <b>Chọn ảnh → Duyệt</b> (hoặc "Chọn tệp") và chọn ảnh vừa lưu.</li>
+    <li>Xem chuyển động ngay trên trang. Muốn giữ lại thì bấm <b>Lưu video</b> rồi chọn <b>Lưu video</b> trong menu chia sẻ để video vào app Ảnh.</li>
+    <li>Muốn biến video thành Live Photo thì mở bằng app như <b>intoLive</b> trên App Store.</li>
+  </ol>
+  <p class="note">Nếu trang báo "không có phần chuyển động": ảnh đã bị nén khi gửi qua Messenger, Zalo hoặc khi tải về dạng ảnh thường. Hãy lấy lại file gốc.</p>
+</section>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const items=[];let dl=null;
+const toast=t=>{const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),2600)};
+const kb=n=>n>1048576?(n/1048576).toFixed(1)+' MB':Math.round(n/1024)+' KB';
+const u32=(u,o)=>((u[o]<<24)|(u[o+1]<<16)|(u[o+2]<<8)|u[o+3])>>>0;
+
+function isMp4(u,o){
+  if(o<8||o+12>u.length)return false;
+  if(u[o+4]!==0x66||u[o+5]!==0x74||u[o+6]!==0x79||u[o+7]!==0x70)return false;
+  const s=u32(u,o);if(s<12||s>512)return false;
+  const br=String.fromCharCode(u[o+8],u[o+9],u[o+10],u[o+11]);
+  if(!/^[a-zA-Z0-9 ]{4}$/.test(br))return false;
+  return !/^(heic|heix|heim|heis|mif1|msf1|avif|avis)$/.test(br);
+}
+function indexOf(u,str,from=0){
+  const c=[...str].map(ch=>ch.charCodeAt(0));
+  outer:for(let i=from;i<=u.length-c.length;i++){for(let j=0;j<c.length;j++)if(u[i+j]!==c[j])continue outer;return i}
+  return -1;
+}
+function findVideo(u){
+  const n=u.length;
+  const head=new TextDecoder('latin1').decode(u.subarray(0,Math.min(n,524288)));
+  let m=head.match(/MicroVideoOffset\s*=\s*"(\d+)"/)||head.match(/MicroVideoOffset>(\d+)</);
+  if(m&&isMp4(u,n-+m[1]))return n-+m[1];
+  m=head.match(/Semantic="MotionPhoto"[^>]*?Length="(\d+)"/)||head.match(/Length="(\d+)"[^>]*?Semantic="MotionPhoto"/);
+  if(m){const len=+m[1];for(let pad=0;pad<=16;pad++){const o=n-len-pad;if(isMp4(u,o))return o}}
+  const k=indexOf(u,'MotionPhoto_Data');
+  if(k>=0&&isMp4(u,k+16))return k+16;
+  for(let i=16;i<n-12;i++){
+    if(u[i]===0x66&&u[i+1]===0x74&&u[i+2]===0x79&&u[i+3]===0x70&&isMp4(u,i-4))return i-4;
+  }
+  return -1;
+}
+function baseName(f){return (f.name||'anh').replace(/\.[^.]+$/,'')}
+
+async function handle(files){
+  files=[...files].filter(f=>f.size>0);if(!files.length)return;
+  $('res').hidden=false;
+  for(const f of files){
+    const card=document.createElement('div');card.className='c';
+    card.innerHTML='<video muted loop playsinline autoplay></video><div class="b"><div class="n"></div><div class="m">Đang đọc…</div><div class="row"></div></div>';
+    card.querySelector('.n').textContent=f.name;
+    $('grid').prepend(card);
+    const meta=card.querySelector('.m'),row=card.querySelector('.row'),vid=card.querySelector('video');
+    try{
+      const u=new Uint8Array(await f.arrayBuffer());
+      const o=findVideo(u);
+      if(o<0){
+        const img=document.createElement('img');img.alt='';img.src=URL.createObjectURL(f);vid.replaceWith(img);
+        meta.textContent='Không có phần chuyển động trong file này.';meta.classList.add('bad');
+        continue;
+      }
+      const blob=new Blob([u.subarray(o)],{type:'video/mp4'});
+      const it={name:baseName(f)+'.mp4',blob};items.push(it);
+      vid.src=URL.createObjectURL(blob);
+      vid.play().catch(()=>{});
+      vid.onerror=()=>{meta.textContent='Đã tách được video nhưng trình duyệt này không phát được (thường do định dạng HEVC). Cứ lưu về, iPhone sẽ mở được.'};
+      meta.textContent='Video '+kb(blob.size);
+      const b=document.createElement('button');b.className='save';b.textContent='Lưu video';b.dataset.save='';
+      b.onclick=()=>save(it);row.append(b);
+      const fl=document.createElement('button');fl.className='flip';fl.textContent='Ảnh gốc';
+      let img=null;
+      fl.onclick=()=>{
+        if(!img){img=document.createElement('img');img.alt='';img.src=URL.createObjectURL(f)}
+        if(vid.isConnected){vid.replaceWith(img);fl.textContent='Chuyển động'}else{img.replaceWith(vid);vid.play().catch(()=>{});fl.textContent='Ảnh gốc'}
+      };
+      row.append(fl);
+    }catch(e){meta.textContent='Không đọc được file này.';meta.classList.add('bad')}
+  }
+  const ok=items.length;
+  $('count').textContent=ok?ok+' video đã tách':'Chưa tách được video nào';
+  $('saveAll').hidden=ok<2;
+}
+
+async function save(it){
+  if(!dl){
+    const file=new File([it.blob],it.name,{type:'video/mp4'});
+    if(navigator.canShare&&navigator.canShare({files:[file]})){
+      try{await navigator.share({files:[file]});return true}
+      catch(e){if(e&&e.name==='AbortError'){toast('Đã huỷ lưu');return false}}
+    }
+    const a=document.createElement('a');a.href=URL.createObjectURL(it.blob);a.download=it.name;
+    document.body.append(a);a.click();a.remove();toast('Đang tải '+it.name);return true;
+  }
+  try{await dl.save({filename:it.name,data:it.blob});toast('Đã lưu '+it.name);return true}
+  catch(e){
+    const c=e&&e.code;
+    if(c==='declined')toast('Đã huỷ lưu');
+    else if(c==='rate_limited')toast('Đợi chút rồi bấm lại nhé');
+    else if(c==='host_unavailable')toast('App này không lưu được file. Mở link bằng Safari nhé.');
+    else toast('Không lưu được video này');
+    return false;
+  }
+}
+$('saveAll').onclick=async()=>{
+  if(!dl){
+    const fs=items.map(it=>new File([it.blob],it.name,{type:'video/mp4'}));
+    if(navigator.canShare&&navigator.canShare({files:fs})){try{await navigator.share({files:fs})}catch(e){}return}
+  }
+  for(const it of items){if(await save(it)===false)break}};
+
+$('file').onchange=e=>{handle(e.target.files);e.target.value=''};
+const tray=$('tray');
+['dragenter','dragover'].forEach(t=>tray.addEventListener(t,e=>{e.preventDefault();tray.classList.add('over')}));
+['dragleave','drop'].forEach(t=>tray.addEventListener(t,e=>{e.preventDefault();tray.classList.remove('over')}));
+tray.addEventListener('drop',e=>handle(e.dataTransfer.files));
+document.addEventListener('dragover',e=>e.preventDefault());
+document.addEventListener('drop',e=>e.preventDefault());
+
+if(window.claude&&claude.use){
+  claude.use('downloads').then(d=>{dl=d;if(!d)return;
+    document.querySelectorAll('[data-save]').forEach(b=>b.hidden=false);
+    $('saveAll').hidden=items.length<2;
+  }).catch(()=>{});
+}
+}
+</script>
+</body>
+</html>
